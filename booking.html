@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Services - ROY E-MALL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 28px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Service Categories */
+        .service-categories {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .category-content {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .category-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        .category-content p {
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Service Providers */
+        .service-providers {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .providers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .provider-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .provider-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .provider-header {
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .provider-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+
+        .provider-info h3 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+
+        .provider-rating {
+            color: var(--warning);
+        }
+
+        .provider-details {
+            padding: 20px;
+        }
+
+        .provider-details p {
+            margin-bottom: 15px;
+            color: #666;
+        }
+
+        .provider-features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .feature-tag {
+            background: var(--light);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--dark);
+        }
+
+        .provider-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .provider-price {
+            font-weight: bold;
+            color: var(--secondary);
+            font-size: 1.2rem;
+        }
+
+        /* Booking Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-header h2 {
+            color: var(--primary);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .modal-body {
+            padding: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .modal-footer {
+            padding: 20px;
+            border-top: 1px solid #eee;
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+        }
+
+        /* Bill Modal */
+        .bill-modal .modal-content {
+            max-width: 500px;
+        }
+
+        .bill-header {
+            text-align: center;
+            padding: 20px;
+            background: var(--primary);
+            color: white;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .bill-header h2 {
+            color: white;
+            margin-bottom: 10px;
+        }
+
+        .bill-id {
+            font-size: 1.2rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        .bill-details {
+            padding: 20px;
+        }
+
+        .bill-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .bill-total {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--primary);
+        }
+
+        .bill-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #27ae60;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .provider-actions {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <h1>ROY E-MALL</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html" class="active">Services</a></li>
+                    <li><a href="shops.html">Shops</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline">Login</button>
+                <button class="btn btn-primary">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Book Services & Products</h2>
+            <p>Find trusted local service providers and shops. Book services or order products for pickup.</p>
+        </div>
+    </section>
+
+    <!-- Service Categories -->
+    <section class="service-categories">
+        <div class="container">
+            <div class="section-title">
+                <h2>Service Categories</h2>
+                <p>Choose from our wide range of services and products</p>
+            </div>
+            <div class="categories-grid">
+                <div class="category-card" data-category="home-services">
+                    <div class="category-img" style="background-color: #3498db;"></div>
+                    <div class="category-content">
+                        <h3>Home Services</h3>
+                        <p>Plumbers, Electricians, Carpenters</p>
+                        <button class="btn btn-primary">Browse Services</button>
+                    </div>
+                </div>
+                <div class="category-card" data-category="tutoring">
+                    <div class="category-img" style="background-color: #2ecc71;"></div>
+                    <div class="category-content">
+                        <h3>Tutoring</h3>
+                        <p>Academic, Music, Sports Coaching</p>
+                        <button class="btn btn-primary">Find Tutors</button>
+                    </div>
+                </div>
+                <div class="category-card" data-category="grocery">
+                    <div class="category-img" style="background-color: #e74c3c;"></div>
+                    <div class="category-content">
+                        <h3>Grocery Stores</h3>
+                        <p>Fresh produce, household items</p>
+                        <button class="btn btn-primary">Shop Now</button>
+                    </div>
+                </div>
+                <div class="category-card" data-category="medical">
+                    <div class="category-img" style="background-color: #f39c12;"></div>
+                    <div class="category-content">
+                        <h3>Medical Stores</h3>
+                        <p>Medicines, health products</p>
+                        <button class="btn btn-primary">Order Medicines</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Service Providers -->
+    <section class="service-providers">
+        <div class="container">
+            <div class="section-title">
+                <h2>Available Service Providers</h2>
+                <p>Choose from our verified and rated service providers</p>
+            </div>
+            <div class="providers-grid">
+                <!-- Home Services Providers -->
+                <div class="provider-card" data-category="home-services">
+                    <div class="provider-header">
+                        <div class="provider-avatar">AK</div>
+                        <div class="provider-info">
+                            <h3>Manoj Kumar</h3>
+                            <div class="provider-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.5 (87 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="provider-details">
+                        <p>Expert plumber with 8 years of experience. Specializes in pipe repairs, leak fixes, and bathroom fittings.</p>
+                        <div class="provider-features">
+                            <span class="feature-tag">24/7 Available</span>
+                            <span class="feature-tag">Free Inspection</span>
+                            <span class="feature-tag">Same Day Service</span>
+                        </div>
+                        <div class="provider-actions">
+                            <div class="provider-price">₹500/hr</div>
+                            <button class="btn btn-primary book-btn" data-provider="Amit Kumar" data-service="Plumbing" data-price="500">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="provider-card" data-category="home-services">
+                    <div class="provider-header">
+                        <div class="provider-avatar">RS</div>
+                        <div class="provider-info">
+                            <h3>Rajesh Sharma</h3>
+                            <div class="provider-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0 (42 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="provider-details">
+                        <p>Licensed electrician specializing in home wiring, switchboard repairs, and appliance installations.</p>
+                        <div class="provider-features">
+                            <span class="feature-tag">Certified</span>
+                            <span class="feature-tag">Emergency Service</span>
+                            <span class="feature-tag">Quality Work</span>
+                        </div>
+                        <div class="provider-actions">
+                            <div class="provider-price">₹600/hr</div>
+                            <button class="btn btn-primary book-btn" data-provider="Rajesh Sharma" data-service="Electrical" data-price="600">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tutoring Providers -->
+                <div class="provider-card" data-category="tutoring">
+                    <div class="provider-header">
+                        <div class="provider-avatar">PS</div>
+                        <div class="provider-info">
+                            <h3>Priya Singh</h3>
+                            <div class="provider-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0 (65 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="provider-details">
+                        <p>Mathematics tutor with 6 years of experience. Specializes in CBSE and ICSE curriculum for classes 6-12.</p>
+                        <div class="provider-features">
+                            <span class="feature-tag">Online/Offline</span>
+                            <span class="feature-tag">Test Prep</span>
+                            <span class="feature-tag">Homework Help</span>
+                        </div>
+                        <div class="provider-actions">
+                            <div class="provider-price">₹300/hr</div>
+                            <button class="btn btn-primary book-btn" data-provider="Priya Singh" data-service="Math Tutoring" data-price="300">Book Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Grocery Store -->
+                <div class="provider-card" data-category="grocery">
+                    <div class="provider-header">
+                        <div class="provider-avatar">GS</div>
+                        <div class="provider-info">
+                            <h3>Green Supermart</h3>
+                            <div class="provider-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span>4.3 (124 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="provider-details">
+                        <p>Your neighborhood grocery store with fresh produce, dairy, and household essentials. Free delivery above ₹500.</p>
+                        <div class="provider-features">
+                            <span class="feature-tag">Fresh Produce</span>
+                            <span class="feature-tag">Free Delivery</span>
+                            <span class="feature-tag">Quick Pickup</span>
+                        </div>
+                        <div class="provider-actions">
+                            <div class="provider-price">Min. ₹200</div>
+                            <button class="btn btn-primary book-btn" data-provider="Green Supermart" data-service="Grocery" data-price="200">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Medical Store -->
+                <div class="provider-card" data-category="medical">
+                    <div class="provider-header">
+                        <div class="provider-avatar">MS</div>
+                        <div class="provider-info">
+                            <h3>MediCare Pharmacy</h3>
+                            <div class="provider-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span>5.0 (89 reviews)</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="provider-details">
+                        <p>Licensed pharmacy with all prescription and OTC medicines. Home delivery available within 2 hours.</p>
+                        <div class="provider-features">
+                            <span class="feature-tag">24/7 Service</span>
+                            <span class="feature-tag">Prescription</span>
+                            <span class="feature-tag">Fast Delivery</span>
+                        </div>
+                        <div class="provider-actions">
+                            <div class="provider-price">Min. ₹100</div>
+                            <button class="btn btn-primary book-btn" data-provider="MediCare Pharmacy" data-service="Medicines" data-price="100">Order Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Book Service</h2>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="serviceProvider">Service Provider</label>
+                        <input type="text" id="serviceProvider" class="form-control" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="serviceType">Service Type</label>
+                        <input type="text" id="serviceType" class="form-control" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerName">Your Name *</label>
+                        <input type="text" id="customerName" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Phone Number *</label>
+                        <input type="tel" id="customerPhone" class="form-control" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerAddress">Address *</label>
+                        <textarea id="customerAddress" class="form-control" rows="3" placeholder="Enter your address" required></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="bookingDate">Preferred Date *</label>
+                            <input type="date" id="bookingDate" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="bookingTime">Preferred Time *</label>
+                            <input type="time" id="bookingTime" class="form-control" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="specialInstructions">Special Instructions</label>
+                        <textarea id="specialInstructions" class="form-control" rows="3" placeholder="Any special requirements or instructions"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="cancelBooking">Cancel</button>
+                <button class="btn btn-primary" id="confirmBooking">Confirm Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bill Modal -->
+    <div class="modal bill-modal" id="billModal">
+        <div class="modal-content">
+            <div class="bill-header">
+                <h2>Booking Confirmed!</h2>
+                <div class="bill-id">Booking ID: <span id="bookingId">ROY-2023-001</span></div>
+            </div>
+            <div class="bill-details">
+                <div class="bill-row">
+                    <span>Service Provider:</span>
+                    <span id="billProvider">Manoj Kumar</span>
+                </div>
+                <div class="bill-row">
+                    <span>Service Type:</span>
+                    <span id="billService">Plumbing</span>
+                </div>
+                <div class="bill-row">
+                    <span>Customer Name:</span>
+                    <span id="billCustomer">Rahul Sharma</span>
+                </div>
+                <div class="bill-row">
+                    <span>Booking Date & Time:</span>
+                    <span id="billDateTime">15 Oct 2023, 10:00 AM</span>
+                </div>
+                <div class="bill-row">
+                    <span>Service Charge:</span>
+                    <span id="billCharge">₹500</span>
+                </div>
+                <div class="bill-row">
+                    <span>Platform Fee:</span>
+                    <span>₹50</span>
+                </div>
+                <div class="bill-row bill-total">
+                    <span>Total Amount:</span>
+                    <span id="billTotal">₹550</span>
+                </div>
+                <div class="bill-actions">
+                    <button class="btn btn-success" id="whatsappBill">
+                        <i class="fab fa-whatsapp"></i> Share via WhatsApp
+                    </button>
+                    <button class="btn btn-primary" id="closeBill">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ROY E-MALL</h3>
+                    <p>Your trusted local service marketplace connecting customers with service providers and shops in Tier-2 & Tier-3 cities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="shops.html">Shops</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#">Home Services</a></li>
+                        <li><a href="#">Tutoring</a></li>
+                        <li><a href="#">Grocery Stores</a></li>
+                        <li><a href="#">Medical Stores</a></li>
+                        <li><a href="#">Drivers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Local Street, Your City</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@royemall.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ROY E-MALL. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const bookingModal = document.getElementById('bookingModal');
+        const billModal = document.getElementById('billModal');
+        const closeModalButtons = document.querySelectorAll('.close-modal');
+        const bookButtons = document.querySelectorAll('.book-btn');
+        const cancelBookingBtn = document.getElementById('cancelBooking');
+        const confirmBookingBtn = document.getElementById('confirmBooking');
+        const closeBillBtn = document.getElementById('closeBill');
+        const whatsappBillBtn = document.getElementById('whatsappBill');
+        const bookingForm = document.getElementById('bookingForm');
+
+        // Service Provider Data
+        let currentProvider = '';
+        let currentService = '';
+        let currentPrice = '';
+
+        // Open Booking Modal
+        bookButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                currentProvider = button.getAttribute('data-provider');
+                currentService = button.getAttribute('data-service');
+                currentPrice = button.getAttribute('data-price');
+                
+                document.getElementById('serviceProvider').value = currentProvider;
+                document.getElementById('serviceType').value = currentService;
+                
+                bookingModal.style.display = 'flex';
+            });
+        });
+
+        // Close Modals
+        closeModalButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                bookingModal.style.display = 'none';
+                billModal.style.display = 'none';
+            });
+        });
+
+        cancelBookingBtn.addEventListener('click', () => {
+            bookingModal.style.display = 'none';
+        });
+
+        closeBillBtn.addEventListener('click', () => {
+            billModal.style.display = 'none';
+            // Reset form
+            bookingForm.reset();
+        });
+
+        // Confirm Booking
+        confirmBookingBtn.addEventListener('click', () => {
+            // Validate form
+            const customerName = document.getElementById('customerName').value;
+            const customerPhone = document.getElementById('customerPhone').value;
+            const customerAddress = document.getElementById('customerAddress').value;
+            const bookingDate = document.getElementById('bookingDate').value;
+            const bookingTime = document.getElementById('bookingTime').value;
+            
+            if (!customerName || !customerPhone || !customerAddress || !bookingDate || !bookingTime) {
+                alert('Please fill all required fields');
+                return;
+            }
+            
+            // Generate booking ID
+            const bookingId = 'ROY-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+            
+            // Update bill details
+            document.getElementById('bookingId').textContent = bookingId;
+            document.getElementById('billProvider').textContent = currentProvider;
+            document.getElementById('billService').textContent = currentService;
+            document.getElementById('billCustomer').textContent = customerName;
+            
+            // Format date and time
+            const dateObj = new Date(bookingDate);
+            const formattedDate = dateObj.toLocaleDateString('en-IN', { 
+                day: 'numeric', 
+                month: 'short', 
+                year: 'numeric' 
+            });
+            document.getElementById('billDateTime').textContent = `${formattedDate}, ${bookingTime}`;
+            
+            // Calculate total
+            const serviceCharge = parseInt(currentPrice);
+            const platformFee = 50;
+            const totalAmount = serviceCharge + platformFee;
+            
+            document.getElementById('billCharge').textContent = `₹${serviceCharge}`;
+            document.getElementById('billTotal').textContent = `₹${totalAmount}`;
+            
+            // Close booking modal and open bill modal
+            bookingModal.style.display = 'none';
+            billModal.style.display = 'flex';
+            
+            // In a real application, you would send this data to your backend
+            // and then send WhatsApp messages to both customer and provider
+            console.log('Booking confirmed:', {
+                bookingId,
+                provider: currentProvider,
+                service: currentService,
+                customer: customerName,
+                phone: customerPhone,
+                address: customerAddress,
+                date: bookingDate,
+                time: bookingTime,
+                amount: totalAmount
+            });
+        });
+
+        // Share via WhatsApp
+        whatsappBillBtn.addEventListener('click', () => {
+            const bookingId = document.getElementById('bookingId').textContent;
+            const provider = document.getElementById('billProvider').textContent;
+            const service = document.getElementById('billService').textContent;
+            const customer = document.getElementById('billCustomer').textContent;
+            const dateTime = document.getElementById('billDateTime').textContent;
+            const total = document.getElementById('billTotal').textContent;
+            
+            const message = `ROY E-MALL Booking Confirmation%0A%0ABooking ID: ${bookingId}%0AService: ${service}%0AProvider: ${provider}%0ACustomer: ${customer}%0ADate & Time: ${dateTime}%0ATotal Amount: ${total}%0A%0AThank you for using ROY E-MALL!`;
+            
+            // In a real application, you would send this to both customer and provider
+            // For demo, we'll open WhatsApp with the message
+            window.open(`https://wa.me/?text=${message}`, '_blank');
+        });
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (e) => {
+            if (e.target === bookingModal) {
+                bookingModal.style.display = 'none';
+            }
+            if (e.target === billModal) {
+                billModal.style.display = 'none';
+                // Reset form
+                bookingForm.reset();
+            }
+        });
+
+        // Set minimum date to today
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('bookingDate').setAttribute('min', today);
+    </script>
+</body>
+</html>

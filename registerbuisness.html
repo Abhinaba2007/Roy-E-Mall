@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Your Business - ROY E-MALL</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo h1 {
+            color: var(--primary);
+            font-size: 24px;
+        }
+
+        .logo i {
+            color: var(--secondary);
+            font-size: 28px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            border-radius: 4px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--secondary);
+            color: var(--secondary);
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-outline:hover {
+            background: var(--secondary);
+            color: white;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Business Registration Section */
+        .business-registration {
+            padding: 80px 0;
+        }
+
+        .registration-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .registration-form {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-title {
+            margin-bottom: 30px;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .business-type-selection {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .business-type-card {
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .business-type-card:hover {
+            border-color: var(--secondary);
+        }
+
+        .business-type-card.active {
+            border-color: var(--secondary);
+            background-color: rgba(52, 152, 219, 0.05);
+        }
+
+        .business-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+
+        .business-type-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .file-upload {
+            border: 2px dashed #ddd;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .file-upload:hover {
+            border-color: var(--secondary);
+        }
+
+        .file-upload i {
+            font-size: 40px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .file-upload p {
+            margin-bottom: 10px;
+        }
+
+        .file-upload span {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .form-footer {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .submit-btn {
+            background: var(--secondary);
+            color: white;
+            padding: 14px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background: #2980b9;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            background: white;
+            border-radius: 8px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .benefits-title {
+            margin-bottom: 30px;
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-bottom: 40px;
+        }
+
+        .benefits-list li {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .benefits-list i {
+            color: var(--success);
+            font-size: 20px;
+            margin-top: 3px;
+        }
+
+        .testimonial {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 15px;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .author-info h4 {
+            margin-bottom: 5px;
+        }
+
+        .author-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* FAQ Section */
+        .faq {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .faq-question i {
+            transition: var(--transition);
+        }
+
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: var(--transition);
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column a {
+            color: #ddd;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: white;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav ul {
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .registration-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .business-type-selection {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-store"></i>
+                <h1>ROY E-MALL</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="shops.html">Shops</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <button class="btn btn-outline">Login</button>
+                <button class="btn btn-primary">Sign Up</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Register Your Business</h2>
+            <p>Join ROY E-MALL and reach thousands of customers in your local area</p>
+        </div>
+    </section>
+
+    <!-- Business Registration Section -->
+    <section class="business-registration">
+        <div class="container registration-container">
+            <div class="registration-form">
+                <h2 class="form-title">Business Information</h2>
+                
+                <div class="business-type-selection">
+                    <div class="business-type-card active" data-type="service">
+                        <div class="business-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h3>Service Provider</h3>
+                        <p>Plumber, Electrician, Tutor, etc.</p>
+                    </div>
+                    <div class="business-type-card" data-type="shop">
+                        <div class="business-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h3>Shop Owner</h3>
+                        <p>Grocery, Medicine, Stationery, etc.</p>
+                    </div>
+                </div>
+                
+                <form id="businessRegistrationForm">
+                    <div class="form-group">
+                        <label for="businessName">Business Name *</label>
+                        <input type="text" id="businessName" class="form-control" placeholder="Enter your business name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="businessCategory">Business Category *</label>
+                        <select id="businessCategory" class="form-control" required>
+                            <option value="">Select Category</option>
+                            <option value="plumbing">Plumbing Services</option>
+                            <option value="electrical">Electrical Services</option>
+                            <option value="tutoring">Tutoring</option>
+                            <option value="cleaning">Cleaning Services</option>
+                            <option value="grocery">Grocery Store</option>
+                            <option value="medical">Medical Store</option>
+                            <option value="hardware">Hardware Store</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="ownerName">Owner Name *</label>
+                            <input type="text" id="ownerName" class="form-control" placeholder="Enter owner's name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="Enter phone number" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter email address" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Business Address *</label>
+                        <textarea id="address" class="form-control" rows="3" placeholder="Enter your business address" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="city">City *</label>
+                            <input type="text" id="city" class="form-control" placeholder="Enter city" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="pincode">PIN Code *</label>
+                            <input type="text" id="pincode" class="form-control" placeholder="Enter PIN code" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="serviceArea">Service Area (in km) *</label>
+                        <input type="number" id="serviceArea" class="form-control" placeholder="Enter service radius in km" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="description">Business Description</label>
+                        <textarea id="description" class="form-control" rows="4" placeholder="Describe your business, services, and expertise"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Upload Business Documents</label>
+                        <div class="file-upload">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Click to upload documents</p>
+                            <span>Supported formats: PDF, JPG, PNG (Max 5MB)</span>
+                            <input type="file" id="documents" style="display: none;">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="password">Create Password *</label>
+                        <input type="password" id="password" class="form-control" placeholder="Create a password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password *</label>
+                        <input type="password" id="confirmPassword" class="form-control" placeholder="Confirm your password" required>
+                    </div>
+                    
+                    <div class="form-footer">
+                        <button type="submit" class="submit-btn">Register Your Business</button>
+                        <p style="margin-top: 15px; color: #666;">By registering, you agree to our <a href="#" style="color: var(--secondary);">Terms & Conditions</a></p>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="benefits">
+                <h2 class="benefits-title">Why Join ROY E-MALL?</h2>
+                
+                <ul class="benefits-list">
+                    <li>
+                        <i class="fas fa-users"></i>
+                        <div>
+                            <h3>Reach More Customers</h3>
+                            <p>Get discovered by thousands of potential customers in your local area.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-chart-line"></i>
+                        <div>
+                            <h3>Grow Your Business</h3>
+                            <p>Increase your revenue with our commission-based model.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-shield-alt"></i>
+                        <div>
+                            <h3>Verified Profiles</h3>
+                            <p>Build trust with customers through our verification system.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-mobile-alt"></i>
+                        <div>
+                            <h3>Easy Management</h3>
+                            <p>Manage your bookings, orders, and payments through our simple dashboard.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-rupee-sign"></i>
+                        <div>
+                            <h3>Low Commission</h3>
+                            <p>We charge only 10-15% commission per booking, with no hidden fees.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <i class="fas fa-headset"></i>
+                        <div>
+                            <h3>24/7 Support</h3>
+                            <p>Get assistance whenever you need it with our dedicated support team.</p>
+                        </div>
+                    </li>
+                </ul>
+                
+                <div class="testimonial">
+                    <p class="testimonial-text">"Since joining ROY E-MALL, my plumbing business has grown by 40%. The platform is easy to use and has brought me consistent customers."</p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RS</div>
+                        <div class="author-info">
+                            <h4>Rajesh Sharma</h4>
+                            <p>Plumbing Services, Patna</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq">
+        <div class="container">
+            <div class="section-title">
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about registering your business</p>
+            </div>
+            
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What documents do I need to register my business?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>You'll need a valid government ID (Aadhaar, PAN, or Passport), proof of address, and any business registration certificates if applicable. For service providers, proof of skills or certifications is recommended.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How much commission does ROY E-MALL charge?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We charge a commission of 10-15% per successful booking or order. There are no hidden fees or monthly charges. You only pay when you get business through our platform.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>How do I get paid for my services?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Payments are processed through our secure payment system. Customers can pay online or in cash. For online payments, the amount is transferred to your registered bank account within 3-5 business days after service completion.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Can I manage my availability on the platform?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, you can set your working hours and mark yourself as unavailable during specific times. The system will only show you as available during your specified hours.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What areas does ROY E-MALL currently serve?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We're currently focused on Tier-2 and Tier-3 cities across India. Our platform is expanding rapidly, and we're adding new locations regularly. You can check if your city is covered during the registration process.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>ROY E-MALL</h3>
+                    <p>Your trusted local service marketplace connecting customers with service providers and shops in Tier-2 & Tier-3 cities.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="shops.html">Shops</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Categories</h3>
+                    <ul>
+                        <li><a href="#">Home Services</a></li>
+                        <li><a href="#">Tutoring</a></li>
+                        <li><a href="#">Grocery Stores</a></li>
+                        <li><a href="#">Medical Stores</a></li>
+                        <li><a href="#">Drivers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Local Street, Your City</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> info@royemall.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 ROY E-MALL. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Business Type Selection
+        const businessTypeCards = document.querySelectorAll('.business-type-card');
+        
+        businessTypeCards.forEach(card => {
+            card.addEventListener('click', () => {
+                businessTypeCards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                
+                // Update form based on business type
+                const businessType = card.getAttribute('data-type');
+                updateFormForBusinessType(businessType);
+            });
+        });
+        
+        function updateFormForBusinessType(type) {
+            const categorySelect = document.getElementById('businessCategory');
+            const serviceAreaField = document.getElementById('serviceArea');
+            
+            if (type === 'service') {
+                // Update category options for service providers
+                categorySelect.innerHTML = `
+                    <option value="">Select Category</option>
+                    <option value="plumbing">Plumbing Services</option>
+                    <option value="electrical">Electrical Services</option>
+                    <option value="tutoring">Tutoring</option>
+                    <option value="cleaning">Cleaning Services</option>
+                    <option value="driver">Driver Services</option>
+                    <option value="repair">Repair Services</option>
+                    <option value="repair">Vehicle Mechanic (Car/Bike)</option>
+                    <option value="other">Other Services</option>
+                `;
+                
+                // Update service area label
+                serviceAreaField.previousElementSibling.textContent = 'Service Area (in km) *';
+                serviceAreaField.placeholder = 'Enter service radius in km';
+            } else if (type === 'shop') {
+                // Update category options for shop owners
+                categorySelect.innerHTML = `
+                    <option value="">Select Category</option>
+                    <option value="grocery">Grocery Store</option>
+                    <option value="medical">Medical Store</option>
+                    <option value="hardware">Hardware Store</option>
+                    <option value="stationery">Stationery Store</option>
+                    <option value="electronics">Electronics Store</option>
+                    <option value="clothing">Clothing Store</option>
+                    <option value="other">Other Shop</option>
+                `;
+                
+                // Update service area label
+                serviceAreaField.previousElementSibling.textContent = 'Delivery Area (in km) *';
+                serviceAreaField.placeholder = 'Enter delivery radius in km';
+            }
+        }
+        
+        // File Upload
+        const fileUpload = document.querySelector('.file-upload');
+        const fileInput = document.getElementById('documents');
+        
+        fileUpload.addEventListener('click', () => {
+            fileInput.click();
+        });
+        
+        fileInput.addEventListener('change', () => {
+            if (fileInput.files.length > 0) {
+                fileUpload.innerHTML = `
+                    <i class="fas fa-check-circle" style="color: var(--success);"></i>
+                    <p>File selected: ${fileInput.files[0].name}</p>
+                    <span>Click to change file</span>
+                `;
+            }
+        });
+        
+        // FAQ Accordion
+        const faqItems = document.querySelectorAll('.faq-item');
+        
+        faqItems.forEach(item => {
+            const question = item.querySelector('.faq-question');
+            
+            question.addEventListener('click', () => {
+                // Close all other items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current item
+                item.classList.toggle('active');
+            });
+        });
+        
+        // Form Submission
+        const registrationForm = document.getElementById('businessRegistrationForm');
+        
+        registrationForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Basic validation
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            // In a real application, you would send the form data to a server
+            alert('Thank you for registering your business! We will review your application and contact you soon.');
+            registrationForm.reset();
+            
+            // Reset file upload
+            fileUpload.innerHTML = `
+                <i class="fas fa-cloud-upload-alt"></i>
+                <p>Click to upload documents</p>
+                <span>Supported formats: PDF, JPG, PNG (Max 5MB)</span>
+            `;
+        });
+    </script>
+</body>
+</html>
